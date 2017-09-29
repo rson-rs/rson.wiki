@@ -152,7 +152,7 @@ A map looks similar to a struct, but the keys are also values instead of identif
 
 ## Comments
 
-One-line comments are denoted by `//`, wherever this appears indicates the rest of the line is a comment.
+One-line comments are denoted by `//`, wherever this appears indicates the rest of the line is a comment. Block comments are represented with `/*` and `*/`, any text between them is a comment. Block comments can be nested.
 
 ### Examples
 
@@ -163,10 +163,6 @@ One-line comments are denoted by `//`, wherever this appears indicates the rest 
     b: 'b',
 }
 ```
-
-Block comments are represented with `/*` and `*/`, any text between them is a comment. Block comments can be nested.
-
-### Examples
 
 ```rust
 /* This is a block comment. */
