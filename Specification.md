@@ -1,28 +1,28 @@
-Welcome to the RON wiki, which tries to give a very basic specification for the RON format.
+Welcome to the RSON wiki, which tries to give a very basic specification for the RSON format.
 
 
 ## Structs
 
-Structs with named fields can optionally start with their type name. The fields of the struct are wrapped with brackets (`(` and `)`). Trailing commas are (like everywhere else) allowed.
+Structs with named fields can optionally start with their type name. The fields of the struct are wrapped with braces (`{` and `}`). Trailing commas are (like everywhere else) allowed.
 
 ### Examples
 
 ```rust
-(
+{
     field_name: 3.4,
     b: 'b',
-)
+}
 ```
 
 ```rust
-(a: false,)
+{a: false,}
 ```
 
 ```rust
-Vector2(
+Vector2 {
     x: 42.0,
     y: 5.0,
-)
+}
 ```
 
 An empty struct with braces at the end:
@@ -34,10 +34,10 @@ struct Empty {}
 Note that it gets deserialized like this:
 
 ```rust
-Empty()
+Empty {}
 ```
 
-As you can see, there is no comma, but two brackets at the end. This is not true for unit structs, which are specified below.
+As you can see, there is no comma, but two braces at the end. This is not true for unit structs, which are specified below.
 
 ## Unit structs
 
@@ -61,7 +61,7 @@ Unit
 
 ## Unit value
 
-The unit value (`()`) has the same representation in RON.
+The unit value (`()`) has the same representation in RSON.
 
 ### Examples
 
@@ -78,7 +78,7 @@ A tuple struct can be defined like this:
 struct TupleStruct(f32, bool, String);
 ```
 
-The RON version looks pretty much the same, but the name is optional.
+The RSON version looks pretty much the same, but the name is optional.
 
 ### Examples
 
@@ -96,7 +96,7 @@ TupleStruct(3.4, false, "Hey there!")
 
 ## Optionals
 
-What serde describes as optional is just the representation of Rust's `Option`. RON again stays very close to Rust, so it's just `Some(Value)` or `None`.
+What serde describes as optional is just the representation of Rust's `Option`. RSON again stays very close to Rust, so it's just `Some(Value)` or `None`.
 
 ### Examples
 
@@ -133,7 +133,7 @@ Lists are homogeneous, so all elements have the same type.
 
 ## Maps
 
-A map looks similar to a struct, but the keys are also values instead of identifiers. The brackets for a map are `{` and `}`.
+A map looks similar to a struct, but the keys are also values instead of identifiers.
 
 ### Examples
 
@@ -152,14 +152,29 @@ A map looks similar to a struct, but the keys are also values instead of identif
 
 ## Comments
 
-Comments are denoted by `//`, wherever this appears indicates the rest of the line is a comment.
+One-line comments are denoted by `//`, wherever this appears indicates the rest of the line is a comment.
 
 ### Examples
 
 ```rust
 // This is a comment.
-(
+{
     field_name: 3.4, //This is another comment.
     b: 'b',
-)
+}
+```
+
+Block comments are represented with `/*` and `*/`, any text between them is a comment. Block comments can be nested.
+
+### Examples
+
+```rust
+/* This is a block comment. */
+{
+    field_name: 3.4,
+/*
+    b: 'b', /*This is
+              another comment*/
+*/
+}
 ```
